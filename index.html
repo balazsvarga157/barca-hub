@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071329">
+  <title>BARÇA HUB 9.1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="top-stripe"></div>
+
+<header class="header">
+  <a href="#home" class="logo">
+    <img src="https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg" alt="FC Barcelona">
+    <div><strong>BARÇA <span>HUB</span></strong><small>TÖBB MINT EGY KLUB</small></div>
+  </a>
+
+  <button class="mobile-menu" id="mobileMenu">☰</button>
+
+  <nav id="navigation">
+    <a href="#home">FŐOLDAL</a>
+    <a href="#squad">KERET</a>
+    <a href="#stats">STATISZTIKÁK</a>
+    <a href="#tactics">KEZDŐ 11</a>
+    <a href="#match">MECCSNAP</a>
+    <a href="#trophies">TRÓFEÁK</a>
+    <a href="#history">TÖRTÉNELEM</a>
+    <a href="#vote">SZAVAZÁS</a>
+    <a href="#quiz">KVÍZ</a>
+  </nav>
+
+  <button id="themeToggle" class="theme-button">
+    <span id="themeIcon">☀</span>
+    <span id="themeText">VILÁGOS MÓD</span>
+  </button>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="season-tag">FC BARCELONA · 2026/27</div>
+    <h1>MES QUE<br><span>UN CLUB.</span></h1>
+    <p>Egy klub. Egy város. Egy szenvedély.</p>
+    <div class="hero-buttons">
+      <a href="#squad" class="btn primary">FELFEDEZEM A KERETET ↗</a>
+      <a href="#tactics" class="btn secondary">CSAPATÖSSZEÁLLÍTÁS</a>
+    </div>
+  </div>
+  <div class="hero-number">1899</div>
+  <div class="hero-bottom">
+    <span>VISCA EL BARÇA</span>
+    <span>BARCELONA · CATALUNYA</span>
+  </div>
+</section>
+
+<div class="ticker">
+  <div>🔵🔴 VISCA EL BARÇA ✦ MÉS QUE UN CLUB ✦ BLAUGRANA HEARTBEAT ✦ VISCA EL BARÇA ✦</div>
+</div>
+
+<section class="section" id="squad">
+  <div class="section-title">
+    <div>
+      <span class="overline">01 / ELSŐ CSAPAT</span>
+      <h2>AZ ELSŐ CSAPAT<span>.</span></h2>
+      <p>Ismerd meg a 2026/27-es Barcelona játékoskeretét!</p>
+    </div>
+    <span class="section-number">01</span>
+  </div>
+
+  <div class="filters">
+    <input id="playerSearch" placeholder="🔍 Játékos keresése...">
+    <select id="positionFilter">
+      <option value="all">Minden poszt</option>
+      <option value="Kapus">Kapusok</option>
+      <option value="Védő">Védők</option>
+      <option value="Középpályás">Középpályások</option>
+      <option value="Támadó">Támadók</option>
+    </select>
+    <span id="playerCount">27 JÁTÉKOS</span>
+  </div>
+
+  <div class="player-grid" id="playerGrid"></div>
+
+  <p class="small-note">
+    A játékosportrék az FC Barcelona hivatalos 2026/27-es profiljairól származnak.
+  </p>
+</section>
+
+<section class="stats-section section" id="stats">
+  <div class="section-title">
+    <div>
+      <span class="overline">02 / TELJESÍTMÉNYKÖZPONT</span>
+      <h2>JÁTÉKOS<span>STATISZTIKÁK.</span></h2>
+      <p>A játékosok szezonbeli teljesítménye egy helyen.</p>
+    </div>
+    <span class="section-number">02</span>
+  </div>
+
+  <div class="stats-info">
+    <div><small>SZEZON</small><strong>2026/27</strong></div>
+    <div><small>CSAPAT</small><strong>FC BARCELONA</strong></div>
+    <div><small>ADATOK</small><strong>JÁTÉKOSONKÉNT</strong></div>
+  </div>
+
+  <div class="filters stats-filters">
+    <input id="statsSearch" placeholder="Játékos keresése...">
+    <select id="statsSort">
+      <option value="goals">Gólok szerint</option>
+      <option value="assists">Gólpasszok szerint</option>
+      <option value="apps">Mérkőzések szerint</option>
+      <option value="minutes">Játékpercek szerint</option>
+    </select>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>JÁTÉKOS</th>
+          <th>M</th>
+          <th>KEZDŐ</th>
+          <th>PERC</th>
+          <th>GÓL</th>
+          <th>GP</th>
+          <th>xG</th>
+          <th>SÁRGA</th>
+        </tr>
+      </thead>
+      <tbody id="statsBody"></tbody>
+    </table>
+  </div>
+
+  <p class="small-note">
+    M = mérkőzések, GP = gólpassz. Az üres adatokat nem helyettesítjük kitalált statisztikákkal.
+  </p>
+</section>
+
+<section class="tactics-section section" id="tactics">
+  <div class="section-title">
+    <div>
+      <span class="overline">03 / TAKTIKAI KÖZPONT · KEZDŐCSAPAT 2.0</span>
+      <h2>TE VAGY AZ <span>EDZŐ.</span></h2>
+      <p>Rakd össze a saját Barça-kezdődet, válassz felállást és töltsd fel a cserepadot!</p>
+    </div>
+    <span class="section-number">03</span>
+  </div>
+
+  <div class="tactic-controls">
+    <label>FELÁLLÁS
+      <select id="formation">
+        <option>4-3-3</option>
+        <option>4-2-3-1</option>
+        <option>4-4-2</option>
+        <option>3-4-3</option>
+        <option>3-5-2</option>
+      </select>
+    </label>
+    <button class="btn primary" id="saveTeam">MENTÉS</button>
+    <button class="btn secondary" id="clearTeam">TÖRLÉS</button>
+    <strong id="teamCount">0 / 11</strong>
+  </div>
+
+  <div class="tactics-layout tactics-layout-v2">
+    <div class="pitch-container">
+      <div class="pitch-header">
+        <span>🔵🔴 SPOTIFY CAMP NOU</span>
+        <span id="formationName">4-3-3</span>
+      </div>
+      <div class="pitch">
+        <div class="pitch-lines">
+          <div class="pitch-center"></div>
+          <div class="pitch-box top"></div>
+          <div class="pitch-box bottom"></div>
+          <div class="pitch-goal top"></div>
+          <div class="pitch-goal bottom"></div>
+        </div>
+        <div id="pitchSlots"></div>
+      </div>
+      <div class="pitch-footer">VÁLASSZ JÁTÉKOST A KERETBŐL, MAJD KATTINTS EGY POSZTRA · HÚZD IS A PÁLYÁRA!</div>
+    </div>
+
+    <aside class="squad-selector squad-selector-v2">
+      <span class="overline">A TE MECCSNAPI KERETED</span>
+      <h3>KERET ÉS CSEREPAD</h3>
+      <p>Kattints egy játékosra, majd válaszd ki, hogy a kezdőbe vagy a cserepadra kerüljön.</p>
+      <div class="selection-actions">
+        <button class="btn primary" id="putStarter" disabled>KEZDŐBE</button>
+        <button class="btn secondary" id="putSub" disabled>CSEREPADRA</button>
+      </div>
+      <div id="selectionMessage">Válassz egy játékost!</div>
+      <div class="bench-heading"><span>CSEREPAD</span><strong id="subCount">0 / 9</strong></div>
+      <div id="substitutesList" class="substitutes-list"></div>
+      <div class="bench-heading available-heading"><span>ELÉRHETŐ JÁTÉKOSOK</span><strong id="availableCount">27</strong></div>
+      <div id="benchList"></div>
+    </aside>
+  </div>
+</section>
+
+<section class="match-section section" id="match">
+  <div class="section-title">
+    <div>
+      <span class="overline">04 / CAMP NOU · MECCSNAP</span>
+      <h2>A KÖVETKEZŐ <span>MÉRKŐZÉS.</span></h2>
+      <p>Minden, ami a következő Barça-meccs előtt fontos.</p>
+    </div>
+    <span class="section-number">04</span>
+  </div>
+
+  <div class="matchday-feature">
+    <div class="matchday-topline"><span>KÖVETKEZIK · LALIGA EA SPORTS</span><span class="live-dot">KÖVETKEZŐ MÉRKŐZÉS</span></div>
+    <div class="matchday-scoreboard">
+      <div class="matchday-club home-club">
+        <img src="https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg" alt="FC Barcelona címere">
+        <strong>FC BARCELONA</strong><small>HAZAI CSAPAT</small>
+      </div>
+      <div class="matchday-center">
+        <span class="matchday-date">2026. DECEMBER 2. · SZERDA</span>
+        <strong>VS</strong>
+        <span class="matchday-kickoff">21:30 <small>KEZDÉS</small></span>
+        <span class="matchday-competition">LA LIGA · PÓTOLT MÉRKŐZÉS (23. FORDULÓ)</span>
+      </div>
+      <div class="matchday-club away-club">
+        <div class="opponent-crest">ATM</div>
+        <strong>ATLÉTICO MADRID</strong><small>VENDÉGCSAPAT</small>
+      </div>
+    </div>
+    <div class="matchday-venue"><span>📍 SPOTIFY CAMP NOU</span><span>BARCELONA, SPANYOLORSZÁG</span><span>AZ IDŐPONT MAGYAR IDŐ SZERINT IS 21:30</span></div>
+    <div class="matchday-links">
+      <a href="https://www.fcbarcelona.com/en/football/first-team/schedule" target="_blank" rel="noopener">HIVATALOS MENETREND ↗</a>
+      <a href="https://www.laliga.com/en-US/clubs/fc-barcelona/next-matches" target="_blank" rel="noopener">LALIGA MÉRKŐZÉS ↗</a>
+    </div>
+  </div>
+
+  <div class="matchday-columns">
+    <div class="matchday-panel">
+      <div class="panel-heading"><div><span class="overline">LEGUTÓBBI FORMA</span><h3>ELŐZŐ EREDMÉNYEK</h3></div><span class="panel-icon">↗</span></div>
+      <div id="recentResults" class="recent-results"></div>
+      <a class="panel-link" href="https://www.fcbarcelona.com/en/football/first-team/results" target="_blank" rel="noopener">ÖSSZES EREDMÉNY MEGTEKINTÉSE ↗</a>
+    </div>
+    <div class="matchday-panel table-panel">
+      <div class="panel-heading"><div><span class="overline">LALIGA EA SPORTS · 2026/27</span><h3>A BAJNOKI TABELLÁN</h3></div><span class="table-rank">1. HELY</span></div>
+      <div class="table-wrap match-table-wrap">
+        <table class="league-table">
+          <thead><tr><th>#</th><th>CSAPAT</th><th>M</th><th>GY</th><th>P</th></tr></thead>
+          <tbody id="leagueTableBody"></tbody>
+        </table>
+      </div>
+      <a class="panel-link" href="https://www.laliga.com/en-US/laliga-easports/standing" target="_blank" rel="noopener">TELJES TABELLÁHOZ ↗</a>
+    </div>
+  </div>
+  <p class="small-note matchday-note">A mérkőzésprogram és az eredmények a hivatalos Barça- és LaLiga-oldalak alapján szerepelnek. A tabella a 2026. december 1-jei állapotot mutatja.</p>
+</section>
+
+
+<section class="trophy-section section" id="trophies">
+  <div class="section-title">
+    <div>
+      <span class="overline">06 / TRÓFEATEREM</span>
+      <h2>A TRÓFEÁK <span>OTTHONA.</span></h2>
+      <p>A klub legfontosabb nemzetközi és hazai sikerei.</p>
+    </div>
+    <span class="section-number">06</span>
+  </div>
+
+  <div class="trophy-hero">
+    <div class="trophy-hero-copy">
+      <span class="overline">MÉS QUE UN CLUB · 1899–</span>
+      <h3>ÖRÖKSÉG.<br><span>DICSŐSÉG.</span></h3>
+      <p>A Barça történetét generációkon átívelő játékosok, felejthetetlen csapatok és nagy európai esték írták.</p>
+    </div>
+    <div class="trophy-hero-mark">🏆</div>
+  </div>
+
+  <div class="trophy-grid">
+    <article class="trophy-card featured-trophy"><span class="trophy-icon">✦</span><strong>5</strong><h3>BAJNOKOK LIGÁJA</h3><small>1992 · 2006 · 2009 · 2011 · 2015</small></article>
+    <article class="trophy-card"><span class="trophy-icon">♛</span><strong>29</strong><h3>LA LIGA</h3><small>Legutóbbi: 2025/26</small></article>
+    <article class="trophy-card"><span class="trophy-icon">🏆</span><strong>32</strong><h3>COPA DEL REY</h3><small>Legutóbbi: 2024/25</small></article>
+    <article class="trophy-card"><span class="trophy-icon">✧</span><strong>16</strong><h3>SPANYOL SZUPERKUPA</h3><small>Legutóbbi: 2025/26</small></article>
+    <article class="trophy-card"><span class="trophy-icon">🌍</span><strong>3</strong><h3>KLUBVILÁGBAJNOKSÁG</h3><small>2009 · 2011 · 2015</small></article>
+    <article class="trophy-card"><span class="trophy-icon">⭐</span><strong>5</strong><h3>EURÓPAI SZUPERKUPA</h3><small>1992 · 1997 · 2009 · 2011 · 2015</small></article>
+  </div>
+  <div class="legend-seasons">
+    <div class="panel-heading"><div><span class="overline">FELEJTHETETLEN IDÉNYEK</span><h3>LEGENDÁS SZEZONOK</h3></div><span class="panel-icon">✦</span></div>
+    <div class="legend-season-grid">
+      <article><span>2008/09</span><h4>TÖRTÉNELMI TRIPLÁZÁS</h4><p>La Liga, Copa del Rey és Bajnokok Ligája – történelmi triplázás.</p></article>
+      <article><span>2009</span><h4>A HAT TRÓFEA ÉVE</h4><p>A Guardiola-csapat egy naptári év alatt hat trófeát nyert.</p></article>
+      <article><span>2010/11</span><h4>WEMBLEY VARÁZSA</h4><p>Újabb BL-győzelem a Manchester United elleni döntőben.</p></article>
+      <article><span>2014/15</span><h4>A MÁSODIK TRIPLÁZÁS</h4><p>La Liga, Copa del Rey és ötödik BEK/BL-trófea.</p></article>
+    </div>
+  </div>
+  <p class="small-note trophy-note">A számok az FC Barcelona hivatalos trófealistáján szereplő első csapatos címeket mutatják. A történelmi versenysorozatok külön kategóriában szerepelnek.</p>
+</section>
+
+<section class="history-section section" id="history">
+  <div class="section-title">
+    <div>
+      <span class="overline">07 / A BLAUGRANA TÖRTÉNETE</span>
+      <h2>EGY KLUB. <span>125+ ÉV.</span></h2>
+      <p>Az alapítástól a futballtörténelem egyik legmeghatározóbb korszakáig.</p>
+    </div>
+    <span class="section-number">07</span>
+  </div>
+
+  <div class="history-intro"><span>1899 — FOREVER</span><p>A Barça nem csupán egy futballcsapat: katalán identitás, közösség és egy sajátos játékfilozófia.</p></div>
+  <div class="history-timeline">
+    <article class="timeline-item"><div class="timeline-year">1899</div><div class="timeline-dot"></div><div class="timeline-content"><span>A KEZDETEK</span><h3>MEGSZÜLETIK AZ FC BARCELONA</h3><p>Joan Gamper és társai megalapítják a klubot Barcelonában, amelynek jelmondata később: Més que un club.</p></div></article>
+    <article class="timeline-item"><div class="timeline-year">1929</div><div class="timeline-dot"></div><div class="timeline-content"><span>AZ ELSŐ BAJNOKI CÍM</span><h3>AZ ELSŐ BAJNOKI CÍM</h3><p>A Barça megnyeri az első spanyol bajnokságot az 1928/29-es idényben.</p></div></article>
+    <article class="timeline-item"><div class="timeline-year">1957</div><div class="timeline-dot"></div><div class="timeline-content"><span>ÚJ OTTHON</span><h3>MEGNYÍLIK A CAMP NOU</h3><p>Felavatják a klub legendás stadionját, amely generációk számára válik a Barça otthonává.</p></div></article>
+    <article class="timeline-item"><div class="timeline-year">1992</div><div class="timeline-dot"></div><div class="timeline-content"><span>WEMBLEY · DREAM TEAM</span><h3>AZ ELSŐ EURÓPAI KUPA</h3><p>Johan Cruyff Dream Teamje Wembleyben megszerzi a klub első BEK-trófeáját.</p></div></article>
+    <article class="timeline-item"><div class="timeline-year">2006</div><div class="timeline-dot"></div><div class="timeline-content"><span>PÁRIZS · A MÁSODIK CSILLAG</span><h3>ÚJRA EURÓPA CSÚCSÁN</h3><p>Frank Rijkaard csapata Párizsban legyőzi az Arsenalt, és megnyeri a második BL-serleget.</p></div></article>
+    <article class="timeline-item timeline-highlight"><div class="timeline-year">2008–12</div><div class="timeline-dot"></div><div class="timeline-content"><span>A GUARDIOLA-KORSZAK</span><h3>A FUTBALL FORRADALMA</h3><p>Pep Guardiola csapata 14 trófeát nyer négy év alatt. A tiki-taka, a La Masia és a legendás játékosgeneráció a klub aranykorát hozza el.</p><div class="timeline-tags"><b>14 TRÓFEA</b><b>2× BL</b><b>3× LA LIGA</b></div></div></article>
+    <article class="timeline-item"><div class="timeline-year">2015</div><div class="timeline-dot"></div><div class="timeline-content"><span>BERLIN · MSN</span><h3>AZ ÖTÖDIK BL-GYŐZELEM</h3><p>Messi, Suárez és Neymar vezetésével a Barça újabb triplázást ér el, és ötödször is Európa tetejére kerül.</p></div></article>
+    <article class="timeline-item"><div class="timeline-year">2023</div><div class="timeline-dot"></div><div class="timeline-content"><span>ÚJ GENERÁCIÓ</span><h3>ÚJRA BAJNOK A BARÇA</h3><p>Xavi csapata megnyeri a La Ligát, miközben a fiatal tehetségek egyre fontosabb szerepet kapnak.</p></div></article>
+    <article class="timeline-item"><div class="timeline-year">2025–26</div><div class="timeline-dot"></div><div class="timeline-content"><span>AZ ÚJ FEJEZET</span><h3>FOLYTATÓDIK A TÖRTÉNET</h3><p>Az új generáció tovább írja a klub történetét. A La Masia-nevelésű játékosok és a csapat új vezérei a következő korszak alapjait építik.</p></div></article>
+  </div>
+</section>
+
+<section class="vote-section section" id="vote">
+  <div class="section-title">
+    <div>
+      <span class="overline">08 / CULÉ-SZAVAZÁS</span>
+      <h2>KI LEGYEN A HÓNAP <span>JÁTÉKOSA?</span></h2>
+      <p>Válaszd ki, szerinted ki nyújtotta a legjobb teljesítményt!</p>
+    </div>
+    <span class="section-number">08</span>
+  </div>
+  <div class="vote-banner"><div><span class="overline">DECEMBER 2026 · A SZURKOLÓK DÖNTENEK</span><h3>TE KIRE <span>SZAVAZOL?</span></h3><p>A szavazás ezen a böngészőn tárolódik. A voksod után megmutatjuk az itt leadott szavazatok állását.</p></div><div class="vote-ball">⚽</div></div>
+  <div id="voteCandidates" class="vote-grid"></div>
+  <div class="vote-results-panel"><div class="panel-heading"><div><span class="overline">SZAVAZÁSI ÁLLÁS</span><h3>AZ EDDIGI EREDMÉNYEK</h3></div><span class="panel-icon">📊</span></div><div id="voteResults" class="vote-results"></div><p id="voteMessage" class="vote-message" aria-live="polite"></p><button id="resetVote" class="vote-reset" type="button">SAJÁT SZAVAZAT TÖRLÉSE</button></div>
+</section>
+
+<section class="quiz-section section" id="quiz">
+  <div class="section-title">
+    <div>
+      <span class="overline">09 / CULÉ-KIHÍVÁS</span>
+      <h2>BARÇA <span>KVÍZ.</span></h2>
+      <p>10 kérdés, hogy kiderüljön, mennyire vagy igazi culé!</p>
+    </div>
+    <span class="section-number">09</span>
+  </div>
+
+  <div class="quiz-card">
+    <div id="quizStart">
+      <div class="quiz-question-mark">?</div>
+      <h3>MENNYIRE ISMERED A BARÇÁT?</h3>
+      <p>Teszteld a tudásodat a klub történelméből!</p>
+      <button class="btn primary" id="startQuiz">KVÍZ INDÍTÁSA →</button>
+    </div>
+
+    <div id="quizGame" class="hidden">
+      <div class="quiz-progress">
+        <span id="quizNumber">1 / 10</span>
+        <div><i id="quizProgress"></i></div>
+        <strong id="quizScore">0 PONT</strong>
+      </div>
+      <h3 id="question"></h3>
+      <div id="answers"></div>
+      <p id="feedback"></p>
+      <button class="btn primary hidden" id="nextQuiz">KÖVETKEZŐ →</button>
+    </div>
+
+    <div id="quizEnd" class="hidden">
+      <span class="overline">AZ EREDMÉNYED</span>
+      <strong id="finalScore">0/10</strong>
+      <h3 id="finalTitle"></h3>
+      <p id="finalText"></p>
+      <button class="btn primary" id="againQuiz">ÚJRAJÁTSZÁS ↻</button>
+    </div>
+  </div>
+</section>
+
+<section class="club-banner">
+  <div>
+    <span class="overline">1899 · ÖRÖKKÉ</span>
+    <h2>TÖBB MINT<br><span>EGY KLUB.</span></h2>
+    <p>Egy identitás. Egy család. Egy Barça.</p>
+    <a class="btn primary" href="https://www.fcbarcelona.com/" target="_blank">HIVATALOS FC BARCELONA ↗</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="logo">
+    <img src="https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg" alt="FCB">
+    <div><strong>BARÇA <span>HUB</span></strong><small>TÖBB MINT EGY KLUB</small></div>
+  </div>
+  <p>RAJONGÓI PROJEKT · NEM HIVATALOS FC BARCELONA-WEBSITE</p>
+  <a href="#home">VISSZA A TETEJÉRE ↑</a>
+</footer>
+
+<dialog id="playerModal">
+  <button id="closeModal">×</button>
+  <div id="playerModalContent"></div>
+</dialog>
+
+</body>
+</html>
